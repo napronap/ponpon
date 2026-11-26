@@ -12,10 +12,8 @@ Currently way incomplete, but I'm slowly advancing.
 
 Requires MSYS2 UCRT64 toolchain (uses UCRT64's `clang`)
 
-1. Modify `MSYS2_ROOT` in `vars.bat.example` to the root directory of your MSYS2
-2. Rename `vars.bat.example` to `vars.bat`
-3. Run `build.bat`
-4. Run the generated executable `bin/ponpon.exe`. You'll need to run from the root folder because the linked executable looks for the assets in the `assets` folder.
+1. Run `make`
+2. Run `make run`
 
 ---
 
@@ -33,7 +31,5 @@ C言語を少し勉強しながら、ゲームエンジンを使わずにゲー�
 
 MSYS2のUCRT64ツールチェーンが必要です。ビルドにはUCRT64版の `clang` を使います。
 
-1. `vars.bat.example`の`MSYS2_ROOT`に、MSYS2のインストール先のルートディレクトリを指定します。
-2. `vars.bat.example`を`vars.bat`にリネームします。
-3. `build.bat`を実行します。
-4. 生成された `bin/ponpon.exe` をリポジトリのルートディレクトリから実行します。ゲームは作業ディレクトリ内の`assets`フォルダーを参照しますので必ずリポジトリのルートから実行してください。
+1. `make`を実行します。
+2. `make run`を実行します。
