@@ -19,6 +19,7 @@ typedef struct DEBUG_STATE {
 	int 	input_length;
 	bool 	show_tile_help;
 	bool 	is_agari;
+	int 	melds[MAX_MELDS][MELD_MAX_SIZE];
 } DebugState;
 
 bool DEBUG_MODE = false;
@@ -30,7 +31,7 @@ void CheckDebug(void) {
 	memcpy(player.hand, debug_state.debug_hand, sizeof(player.hand));
 
 	// TODO: change isagari to take hand so it's easier to do here and we don't depend on player
-	debug_state.is_agari = IsAgari(&player);
+	debug_state.is_agari = IsAgari(debug_state.debug_hand, *debug_state.melds);
 }
 
 static void ClearTileInput(void) {
@@ -102,7 +103,9 @@ void DrawDebug(void) {
 	DrawText("ID 0-36 + Enter", 10, 88, 16, DARKGRAY);
 
 	int hand34[34] = {0};
-	To34Tiles(debug_state.debug_hand, hand34);
+	// To34Tiles(debug_state.debug_hand, hand34);
+	To34TilesNoMelds(debug_state.debug_hand, hand34, *debug_state.melds);
+
 
 	for (int i = 0; i < 34; ++i) {
 	    int x = 10 + (i % 9) * 36;
