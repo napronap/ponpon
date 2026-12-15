@@ -30,7 +30,6 @@ void CheckDebug(void) {
 	Player player = {0};
 	memcpy(player.hand, debug_state.debug_hand, sizeof(player.hand));
 
-	// TODO: change isagari to take hand so it's easier to do here and we don't depend on player
 	debug_state.is_agari = IsAgari(debug_state.debug_hand, *debug_state.melds);
 }
 

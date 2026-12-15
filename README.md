@@ -15,6 +15,28 @@ Requires MSYS2 UCRT64 toolchain (uses UCRT64's `clang`)
 1. Run `make`
 2. Run `make run`
 
+#### CMake and Sublime Text on Windows
+
+The CMake presets use MSYS2 UCRT64 installed in `C:/msys64`. Install Clang,
+CMake and Ninja in that environment, then run from the project directory:
+
+```sh
+cmake --preset ucrt64-debug
+cmake --build --preset build
+cmake --build --preset run
+```
+
+Open `ponpon.sublime-project` in Sublime Text. Select **Tools > Build System >
+PonPon - CMake**, then use **Ctrl+B** to build or **Ctrl+Shift+B > Run** to run.
+The **Configure** variant regenerates the build files after changing presets.
+Add new `.c` files to `add_executable` in `CMakeLists.txt`.
+
+CMake generates `build/compile_commands.json`, which clice discovers
+automatically. The user-level LSP configuration must launch `clice serve`, with
+`C:/msys64/ucrt64/bin` on its `PATH`. Enable one C/C++ language server at a time
+to avoid duplicate diagnostics. The `run` target uses the project directory so
+relative asset paths resolve correctly.
+
 ---
 
 ## 日本語
